@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0207">
+  <meta name="description" content="A royal ruby digital wedding invitation.">
+  <title>Wedding Invitation</title>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js-enabled', 'curtain-locked');
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.__INVITATION_READY__) {
+        document.documentElement.classList.remove('curtain-locked');
+        var cover = document.getElementById('cover');
+        var inv = document.getElementById('invitation');
+        var dateContent = document.getElementById('dateRevealContent');
+        if (cover) {
+          cover.classList.add('is-open', 'is-opened');
+          cover.setAttribute('aria-hidden', 'true');
+        }
+        if (inv) inv.removeAttribute('aria-hidden');
+        if (dateContent) dateContent.hidden = false;
+      }
+    });
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#invitation">Skip to invitation</a>
+
+  <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="Invitation entrance">
+    <div class="cover-backdrop" aria-hidden="true"></div>
+    <div class="ruby-portal" aria-hidden="true">
+      <div class="portal-crown">
+        <span class="crown-line"></span>
+        <span class="crown-center">✦</span>
+        <span class="crown-line"></span>
+      </div>
+      <div class="curtain curtain-left">
+        <span class="curtain-fold fold-a"></span>
+        <span class="curtain-fold fold-b"></span>
+        <span class="curtain-fold fold-c"></span>
+        <span class="curtain-shimmer"></span>
+        <span class="curtain-border"></span>
+        <span class="curtain-edge-glow"></span>
+        <span class="curtain-rosette">✧</span>
+        <span class="curtain-drop"><i></i><b></b></span>
+      </div>
+      <div class="curtain curtain-right">
+        <span class="curtain-fold fold-a"></span>
+        <span class="curtain-fold fold-b"></span>
+        <span class="curtain-fold fold-c"></span>
+        <span class="curtain-shimmer"></span>
+        <span class="curtain-border"></span>
+        <span class="curtain-edge-glow"></span>
+        <span class="curtain-rosette">✧</span>
+        <span class="curtain-drop"><i></i><b></b></span>
+      </div>
+      <div class="portal-beads portal-beads-left"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="portal-beads portal-beads-right"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="cover-glow" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true"></div>
+    <div class="sparkle-layer" aria-hidden="true"></div>
+
+    <div class="cover-content">
+      <p class="eyebrow cover-eyebrow" data-cover-eyebrow>A double celebration of love</p>
+      <div class="cover-monogram" data-monogram aria-hidden="true">
+        <span class="mono-pair">A <i>&amp;</i> A</span>
+        <span class="mono-sep">✦</span>
+        <span class="mono-pair">R <i>&amp;</i> M</span>
+      </div>
+      <p class="cover-caption" data-cover-caption>Two love stories. One unforgettable celebration.</p>
+      <button class="open-button" id="openInvitation" type="button">
+        <span>Open Invitation</span>
+        <span class="button-arrow" aria-hidden="true">✦</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="invitation" class="invitation" tabindex="-1" aria-hidden="true">
+    <div class="ambient-particles" aria-hidden="true"></div>
+
+    <header class="hero section-shell">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <p class="eyebrow" data-event-type></p>
+      <h1 class="names names-dual" data-couples-hero></h1>
+      <p class="hero-date" data-date-range></p>
+      <p class="hero-location" data-hero-venue></p>
+      <a class="scroll-cue" href="#letter">
+        <span>Scroll to discover</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </header>
+
+    <section class="letter-section section-shell reveal" id="letter">
+      <div class="letter-stage">
+        <div class="paper-shadow" aria-hidden="true"></div>
+        <article class="letter-card">
+          <div class="letter-corner" aria-hidden="true">✦</div>
+          <p class="letter-greeting" data-greeting></p>
+          <p class="letter-body" data-letter-body></p>
+          <p class="letter-signoff" data-letter-signoff></p>
+          <p class="letter-signature" data-letter-signature></p>
+          <div class="letter-rule" aria-hidden="true"><span>✧</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="date-section section-shell reveal" id="date">
+      <p class="eyebrow">A date to remember</p>
+
+      <div class="scratch-stage">
+        <div class="scratch-wrap" id="scratchWrap" role="region" aria-label="Scratch to reveal our wedding date">
+          <div class="scratch-underlay" id="scratchUnderlay" aria-live="polite">
+            <span class="scratch-corner tl" aria-hidden="true"></span>
+            <span class="scratch-corner tr" aria-hidden="true"></span>
+            <span class="scratch-corner bl" aria-hidden="true"></span>
+            <span class="scratch-corner br" aria-hidden="true"></span>
+            <span class="scratch-under-label">Save the Date</span>
+            <strong class="scratch-day" data-day></strong>
+            <span class="scratch-month" data-month-only></span>
+            <span class="scratch-year" data-year-only></span>
+          </div>
+          <canvas class="scratch-canvas" id="scratchCanvas" aria-hidden="true"></canvas>
+          <div class="scratch-instruction" id="scratchInstruction" aria-hidden="true">
+            <span class="scratch-spark">✦</span>
+            <span>Scratch to reveal our wedding date</span>
+          </div>
+          <div class="scratch-burst" id="scratchBurst" aria-hidden="true"></div>
+        </div>
+
+        <button class="scratch-reveal-button" id="revealDate" type="button">
+          <span>Reveal Date</span>
+          <span aria-hidden="true">✦</span>
+        </button>
+      </div>
+
+      <div class="date-reveal-content" id="dateRevealContent" hidden>
+        <div class="calendar-frame">
+          <div class="calendar-top">
+            <span>THE WEDDING CELEBRATIONS</span>
+            <span class="calendar-star" aria-hidden="true">✦</span>
+          </div>
+          <div class="calendar-month" data-month></div>
+          <div class="calendar-grid" aria-label="Event month calendar">
+            <div class="weekdays" id="weekdays"></div>
+            <div class="days" id="calendarDays"></div>
+          </div>
+          <div class="calendar-footer">
+            <span>TWO DAYS OF JOY</span>
+            <span class="calendar-footer-date" data-date-short-range></span>
+          </div>
+        </div>
+
+        <div class="date-details">
+          <p class="date-number">
+            <span data-day></span>
+            <small data-month-year></small>
+          </p>
+          <div class="date-copy">
+            <p data-date-long></p>
+            <p class="time-note" data-time-note></p>
+          </div>
+        </div>
+
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div><strong id="countDays">—</strong><span>days</span></div>
+          <i aria-hidden="true">:</i>
+          <div><strong id="countHours">—</strong><span>hours</span></div>
+          <i aria-hidden="true">:</i>
+          <div><strong id="countMinutes">—</strong><span>minutes</span></div>
+          <i aria-hidden="true">:</i>
+          <div><strong id="countSeconds">—</strong><span>seconds</span></div>
+        </div>
+        <p class="countdown-message" id="countdownMessage" hidden></p>
+
+        <button class="outline-button" id="addCalendar" type="button">
+          <span>Add celebrations to calendar</span>
+          <span class="btn-icon" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="schedule-section section-shell reveal" id="schedule">
+      <p class="eyebrow">The Celebrations</p>
+      <h2 class="schedule-heading">Two Days of Love &amp; Festivities</h2>
+      <p class="schedule-sub" data-date-range></p>
+      <div class="schedule-groups" id="scheduleGroups"></div>
+    </section>
+
+    <section class="venue-section section-shell reveal" id="venue">
+      <p class="eyebrow">Where we celebrate</p>
+      <div class="venue-card">
+        <div class="venue-mark" aria-hidden="true">✦</div>
+        <h2 data-venue-name></h2>
+        <p data-venue-address></p>
+        <a class="map-button" id="mapLink" href="https://maps.app.goo.gl/dHCAQ4nEgy9KEyx67" target="_blank" rel="noopener noreferrer">
+          <span>Open map</span>
+          <span class="btn-icon" aria-hidden="true">↗</span>
+        </a>
+        <div class="map-frame" id="mapFrame" hidden>
+          <iframe title="Map to wedding venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section section-shell reveal" id="closing">
+      <div class="closing-ornament" aria-hidden="true">✦</div>
+      <p class="eyebrow">With love</p>
+      <blockquote class="closing-message closing-story" data-closing></blockquote>
+      <div class="closing-couples" data-couples-closing></div>
+      <p class="closing-date" data-date-range></p>
+      <div class="closing-line" aria-hidden="true"></div>
+      <p class="closing-footer" data-closing-footer></p>
+    </section>
+
+    <footer class="site-footer">
+      <span data-names-upper></span>
+      <span data-date-numeric></span>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="noscript-note">JavaScript is disabled. The invitation details are shown below without interactive animations.</p>
+  </noscript>
+</body>
+</html>
