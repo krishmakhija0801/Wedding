@@ -180,30 +180,32 @@ html:not(.js-enabled) .date-reveal-content[hidden] {
   display: none;
 }
 
-/* Ruby portal container */
+/* Ruby Palace Gate portal container with 3D perspective */
 .ruby-portal {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
 }
 
-/* Top scalloped valance crown */
+/* Royal Mughal/Rajasthani arched torana lintel */
 .portal-crown {
   position: absolute;
-  z-index: 4;
-  top: -2%;
+  z-index: 5;
+  top: -1%;
   left: 50%;
   transform: translate3d(-50%, 0, 0);
-  width: min(102%, 1040px);
-  height: 23%;
+  width: min(104%, 1080px);
+  height: 20%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   gap: 14px;
-  padding-bottom: 2.4%;
-  filter: drop-shadow(0 8px 14px rgba(5, 0, 1, 0.85)) drop-shadow(0 0 14px rgba(238, 195, 125, 0.32));
+  padding-bottom: 2.2%;
+  filter: drop-shadow(0 10px 18px rgba(5, 0, 1, 0.9)) drop-shadow(0 0 16px rgba(238, 195, 125, 0.34));
   transition: transform 2.5s cubic-bezier(0.65, 0, 0.2, 1) 0.15s, opacity 1.9s ease 0.2s;
 }
 
@@ -211,24 +213,17 @@ html:not(.js-enabled) .date-reveal-content[hidden] {
   content: '';
   position: absolute;
   inset: 0 1%;
-  background: linear-gradient(180deg, #3a0712 0%, #8e1c31 45%, #4b0715 82%, #160006 100%);
+  background: linear-gradient(180deg, #2d040c 0%, #7d152a 48%, #470613 84%, #180105 100%);
   clip-path: polygon(
-    0 0, 100% 0, 100% 45%, 96% 55%, 90% 49%, 84% 63%, 78% 52%, 72% 66%,
-    66% 54%, 60% 70%, 54% 55%, 48% 73%, 42% 55%, 36% 70%, 30% 54%, 24% 66%,
-    18% 52%, 12% 64%, 6% 50%, 0 58%
+    0 0, 100% 0, 100% 42%, 95% 58%, 89% 48%, 83% 64%, 77% 50%, 71% 66%,
+    65% 52%, 58% 68%, 50% 78%, 42% 68%, 35% 52%, 29% 66%, 23% 50%, 17% 64%,
+    11% 48%, 5% 58%, 0 42%
   );
-  border-bottom: 1px solid #d2a76a;
+  border-bottom: 1px solid #d9b47c;
 }
 
 .portal-crown::after {
-  content: '';
-  position: absolute;
-  left: 3%;
-  right: 3%;
-  bottom: 4%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #e8c88f, #fff1c6, #a36a37, #e8c88f, transparent);
-  box-shadow: 0 0 16px #d7a65e;
+  content: none;
 }
 
 .crown-line {
@@ -247,9 +242,9 @@ html:not(.js-enabled) .date-reveal-content[hidden] {
 .crown-center {
   position: relative;
   z-index: 2;
-  color: #f3d9a0;
-  font-size: clamp(18px, 3vw, 30px);
-  margin-bottom: 3.2%;
+  color: #f4dfb4;
+  font-size: clamp(18px, 3vw, 28px);
+  margin-bottom: 3%;
   text-shadow: 0 0 16px #e7ba73;
 }
 
@@ -258,217 +253,220 @@ html:not(.js-enabled) .date-reveal-content[hidden] {
   opacity: 0;
 }
 
-/* Curtain panels — symmetric mirrored velvet drapes */
-.curtain {
+/* Carved Ruby-and-Gold Royal Palace Gate Doors */
+.gate-door {
   position: absolute;
   top: 0;
   height: 100%;
-  width: 51.5%;
-  overflow: hidden;
-  transform-origin: center center;
+  width: 51%;
+  transform-style: preserve-3d;
   will-change: transform;
-  background: linear-gradient(
-    90deg,
-    #100005 0%,
-    #5b081a 9%,
-    #a5213d 16%,
-    #510714 25%,
-    #b52a47 34%,
-    #65091d 43%,
-    #26020a 52%,
-    #8e122c 63%,
-    #480512 72%,
-    #9c1933 83%,
-    #2c0209 94%,
-    #6e0b20 100%
-  );
-  filter: saturate(1.12) contrast(1.06);
-  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.55), 0 0 55px rgba(0, 0, 0, 0.9);
   transition: transform 3.8s cubic-bezier(0.68, 0.02, 0.14, 1);
 }
 
-.curtain-left {
+.gate-left {
   left: 0;
-  transform: translate3d(0, 0, 0);
-  border-right: 1px solid rgba(217, 180, 124, 0.55);
+  transform-origin: left center;
+  transform: translate3d(0, 0, 0) rotateY(0deg);
 }
 
-.curtain-right {
+.gate-right {
   right: 0;
-  transform: translate3d(0, 0, 0) scaleX(-1);
-  border-right: 1px solid rgba(217, 180, 124, 0.55);
+  transform-origin: right center;
+  transform: translate3d(0, 0, 0) rotateY(0deg);
 }
 
-/* Complete symmetric exit beyond viewport edges */
-.cover.is-open .curtain-left {
-  transform: translate3d(-165%, 0, 0) rotate(-1.5deg);
+/* Doors swing open majestically on hinges and exit completely clear of viewport */
+.cover.is-open .gate-left {
+  transform: translate3d(-115%, 0, 0) rotateY(80deg);
 }
 
-.cover.is-open .curtain-right {
-  transform: translate3d(165%, 0, 0) scaleX(-1) rotate(-1.5deg);
+.cover.is-open .gate-right {
+  transform: translate3d(115%, 0, 0) rotateY(-80deg);
 }
 
-/* Velvet fold sheen & shadows */
-.curtain::before {
+.gate-door-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #120105 0%,
+    #3d0611 10%,
+    #25030a 24%,
+    #4c0a17 50%,
+    #2a030b 78%,
+    #570b1a 93%,
+    #210207 100%
+  );
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(0, 0, 0, 0.92);
+}
+
+.gate-right .gate-door-inner {
+  transform: scaleX(-1);
+}
+
+/* Carved timber vertical grain & subtle bevel */
+.gate-door-inner::before {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(255, 230, 194, 0.2) 0%, transparent 22%, rgba(0, 0, 0, 0.14) 56%, rgba(0, 0, 0, 0.52) 100%),
+    linear-gradient(180deg, rgba(255, 228, 185, 0.14) 0%, transparent 18%, rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0.56) 100%),
     repeating-linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.42) 0 4%,
-      rgba(255, 224, 190, 0.16) 5% 8%,
-      rgba(255, 255, 255, 0.03) 11% 16%,
-      rgba(0, 0, 0, 0.3) 18% 22%,
-      transparent 26% 30%
+      rgba(0, 0, 0, 0.28) 0 3px,
+      rgba(255, 224, 188, 0.04) 4px 12px,
+      transparent 14px 28px
     );
 }
 
-/* Gold damask diamond embroidery motif */
-.curtain::after {
+/* Royal Mughal jali / lotus filigree inlay */
+.gate-door-inner::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.22;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='140' viewBox='0 0 92 140'%3E%3Cg fill='none' stroke='%23f2d49c' stroke-width='1'%3E%3Cpath d='M46 6L68 28 46 50 24 28z M46 15L59 28 46 41 33 28z M46 50V100 M24 28L13 49 24 70 46 91 68 70 79 49 68 28 M29 78L46 61 63 78 46 95z'/%3E%3C/g%3E%3Ccircle cx='46' cy='28' r='2.5' fill='%23f2d49c'/%3E%3C/svg%3E");
-  background-size: 92px 140px;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='124' viewBox='0 0 88 124'%3E%3Cg fill='none' stroke='%23e8c587' stroke-width='0.9'%3E%3Cpath d='M44 8L68 32 44 56 20 32z M44 16L60 32 44 48 28 32z M44 56v42 M20 32L9 54 20 76 44 98 68 76 79 54 68 32 M28 84L44 68 60 84 44 100z'/%3E%3Ccircle cx='44' cy='32' r='2.4' fill='%23e8c587'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 88px 124px;
 }
 
-.curtain-fold {
+/* Recessed arched upper & rectangular lower carved door panels */
+.gate-panel {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 22%;
-  background: linear-gradient(
-    90deg,
-    rgba(8, 0, 2, 0.62),
-    rgba(255, 214, 173, 0.12) 22%,
-    rgba(70, 2, 15, 0.2) 48%,
-    rgba(0, 0, 0, 0.45) 78%,
-    rgba(255, 222, 187, 0.12)
-  );
+  left: 11%;
+  right: 11%;
+  border: 1.5px solid rgba(217, 180, 124, 0.48);
+  background: linear-gradient(160deg, rgba(84, 11, 25, 0.42), rgba(20, 2, 7, 0.55));
+  box-shadow:
+    inset 0 0 0 6px rgba(26, 2, 7, 0.45),
+    inset 0 0 0 7px rgba(217, 180, 124, 0.24),
+    inset 0 12px 28px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 232, 184, 0.16);
 }
 
-.fold-a {
-  left: 8%;
+.gate-panel-arch {
+  top: 12%;
+  height: 41%;
+  border-radius: 140px 140px 8px 8px;
 }
 
-.fold-b {
-  left: 34%;
-  width: 27%;
-  opacity: 0.75;
+.gate-panel-lower {
+  top: 58%;
+  bottom: 8%;
+  border-radius: 8px;
 }
 
-.fold-c {
+/* Horizontal brass rail bands with palace gate rivets */
+.gate-rail {
+  position: absolute;
+  left: 7%;
   right: 7%;
-  width: 20%;
-  opacity: 0.8;
+  height: 12px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid rgba(217, 180, 124, 0.35);
+  border-bottom: 1px solid rgba(217, 180, 124, 0.35);
+  background: linear-gradient(180deg, rgba(139, 85, 40, 0.22), rgba(26, 2, 7, 0.48));
 }
 
-/* Soft traveling silk glints across curtain fabric */
-.curtain-shimmer {
+.gate-rail-top {
+  top: 8%;
+}
+
+.gate-rail-mid {
+  top: 54.5%;
+}
+
+.gate-rail-bot {
+  bottom: 4.5%;
+}
+
+.gate-rail i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff3cf 0%, #d9b47c 55%, #7c4c22 100%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7), 0 0 6px rgba(217, 180, 124, 0.35);
+}
+
+/* Soft traveling metallic sheen across carved gate doors */
+.gate-shimmer {
   position: absolute;
   inset: -20% -60%;
   background: linear-gradient(
     112deg,
     transparent 38%,
-    rgba(247, 222, 174, 0.08) 46%,
+    rgba(247, 222, 174, 0.07) 46%,
     rgba(255, 241, 206, 0.16) 50%,
-    rgba(247, 222, 174, 0.06) 54%,
+    rgba(247, 222, 174, 0.05) 54%,
     transparent 62%
   );
   animation: curtain-glint 7.5s ease-in-out infinite;
 }
 
-.curtain-right .curtain-shimmer {
+.gate-right .gate-shimmer {
   animation-delay: -1.4s;
 }
 
-/* Soft cinematic glow along inner curtain edges */
-.curtain-edge-glow {
+/* Soft cinematic glow along inner center meeting seam */
+.gate-seam-glow {
   position: absolute;
   top: 0;
   bottom: 0;
   right: 0;
   width: 96px;
-  background: linear-gradient(90deg, transparent, rgba(217, 180, 124, 0.16) 76%, rgba(255, 232, 184, 0.3));
+  background: linear-gradient(90deg, transparent, rgba(217, 180, 124, 0.14) 76%, rgba(255, 232, 184, 0.28));
 }
 
-.curtain-border {
+/* Gilded brass astragal trim along center meeting edge */
+.gate-astragal {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 7px;
-  right: 1.2%;
-  background: linear-gradient(90deg, #5b2a13, #d7ad6d, #fff0c5, #8b5528, #edce91, #4d210e);
-  box-shadow: 0 0 20px rgba(232, 190, 118, 0.35);
+  width: 8px;
+  right: 0.6%;
+  background: linear-gradient(90deg, #4d210e, #d7ad6d, #fff0c5, #8b5528, #edce91, #3b1709);
+  box-shadow: 0 0 22px rgba(232, 190, 118, 0.38);
 }
 
-.curtain-rosette {
+/* Ornate palace door knocker medallion flanking outer panel */
+.gate-medallion {
   position: absolute;
-  right: 14%;
-  top: 16%;
-  width: clamp(46px, 7.5vw, 92px);
+  left: 16%;
+  top: 43%;
+  width: clamp(46px, 6.4vw, 82px);
   aspect-ratio: 1;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #f5dca7;
-  font-size: clamp(19px, 3.6vw, 34px);
   background: radial-gradient(
     circle,
-    #6e2c23 0 28%,
-    #d5a75e 30% 34%,
-    #62101d 38% 64%,
-    #e4bf7a 66% 70%,
-    transparent 72%
+    #5f111f 0 28%,
+    #d8aa62 30% 35%,
+    #4c0815 38% 66%,
+    #e8c481 68% 73%,
+    transparent 75%
   );
-  filter: drop-shadow(0 0 14px rgba(238, 195, 125, 0.48));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 14px rgba(238, 195, 125, 0.42));
 }
 
-.curtain-drop {
-  position: absolute;
-  right: 16.5%;
-  top: 52%;
-  width: 22px;
-  height: 60px;
-  border-radius: 12px 12px 4px 4px;
-  background: linear-gradient(90deg, #6e3a1c, #e5bd77, #fff0bd, #8a4a21);
-  box-shadow: 0 0 16px rgba(230, 190, 119, 0.35);
-  filter: drop-shadow(0 0 12px rgba(238, 195, 125, 0.4));
+.gate-medallion i {
+  font-style: normal;
+  color: #f6dfad;
+  font-size: clamp(16px, 2.4vw, 26px);
 }
 
-.curtain-drop::before {
-  content: '';
+.gate-medallion b {
   position: absolute;
-  top: -20px;
-  left: -16px;
-  width: 56px;
-  height: 25px;
-  border: 3px double #e2bd79;
-  border-radius: 70% 20% 70% 20%;
-  transform: rotate(20deg);
-}
-
-.curtain-drop i {
-  position: absolute;
-  bottom: -15px;
-  left: -6px;
-  width: 36px;
-  height: 22px;
-  border-radius: 50% 50% 7px 7px;
-  background: linear-gradient(90deg, #7a421d, #e3bb76, #fff0bd, #7b421e);
-}
-
-.curtain-drop b {
-  position: absolute;
-  bottom: -40px;
-  left: 3px;
-  width: 18px;
-  height: 29px;
-  background: linear-gradient(90deg, #703a19, #f0cf91, #8c4d23);
-  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+  top: 64%;
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  border: 3px solid #e6c17e;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
 }
 
 /* Side portal beads */
@@ -594,10 +592,11 @@ html:not(.js-enabled) .date-reveal-content[hidden] {
   position: relative;
   z-index: 10;
   text-align: center;
-  width: min(92%, 520px);
-  padding: 36px 22px;
-  background: radial-gradient(ellipse at center, rgba(16, 1, 5, 0.56) 0%, rgba(16, 1, 5, 0.24) 52%, transparent 76%);
-  text-shadow: 0 4px 26px rgba(5, 0, 1, 0.92);
+  width: min(92%, 580px);
+  padding: 36px 24px;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at center, rgba(20, 2, 7, 0.78) 0%, rgba(20, 2, 7, 0.48) 54%, transparent 78%);
+  text-shadow: 0 4px 26px rgba(5, 0, 1, 0.94);
   transition: opacity 0.48s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -607,38 +606,42 @@ html:not(.js-enabled) .date-reveal-content[hidden] {
 }
 
 .cover-eyebrow {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
-.cover-monogram {
+.cover-couples {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 0.3em 0.6em;
   font-family: var(--serif);
-  font-size: clamp(2.8rem, 9.5vw, 4.9rem);
+  font-size: clamp(1.72rem, 4.8vw, 3.05rem);
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   color: var(--ivory);
-  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.85), 0 0 28px rgba(233, 183, 112, 0.25);
+  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.88), 0 0 26px rgba(233, 183, 112, 0.25);
   animation: cover-mark-in 1.1s ease-out both;
 }
 
-.cover-monogram .mono-pair {
+.cover-couple-line {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.14em;
+  justify-content: center;
+  gap: 0.24em;
+  white-space: nowrap;
 }
 
-.cover-monogram .mono-pair i {
-  font-size: 0.62em;
+.cover-amp {
+  font-size: 0.68em;
   color: var(--gold);
   font-style: italic;
 }
 
-.cover-monogram .mono-sep {
-  font-size: 0.95rem;
+.cover-couple-sep {
+  font-size: 0.9rem;
   color: var(--gold);
   letter-spacing: 0.35em;
   opacity: 0.88;
@@ -648,9 +651,9 @@ html:not(.js-enabled) .date-reveal-content[hidden] {
   font-family: var(--serif);
   font-style: italic;
   color: #ead1b7;
-  font-size: clamp(1.06rem, 3.2vw, 1.24rem);
+  font-size: clamp(1.02rem, 3vw, 1.2rem);
   letter-spacing: 0.025em;
-  margin: 12px 0 36px;
+  margin: 18px 0 32px;
 }
 
 .open-button {
@@ -805,27 +808,94 @@ html.curtain-opening .invitation {
   position: relative;
   font-family: var(--serif);
   font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  font-size: clamp(2.85rem, 8.2vw, 6.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
   margin: 0;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(18px, 3.6vw, 48px);
+  text-shadow: 0 12px 50px rgba(0, 0, 0, 0.45);
+}
+
+.hero-couple-unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  text-shadow: 0 12px 50px rgba(0, 0, 0, 0.45);
+  justify-content: center;
+  gap: 18px;
+  flex: 1 1 0;
+  max-width: 390px;
+}
+
+.couple-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 26px;
+  padding: 6px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #fcf7ee 55%, #f2e5cf 100%);
+  border: 1px solid rgba(217, 180, 124, 0.9);
+  box-shadow:
+    inset 0 0 0 3px #faf4e8,
+    inset 0 0 0 4px rgba(173, 133, 81, 0.38),
+    inset 0 0 14px rgba(150, 102, 48, 0.16),
+    0 0 0 5px rgba(217, 180, 124, 0.08),
+    0 16px 38px rgba(0, 0, 0, 0.55);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.hero-couple-unit:hover .couple-crest,
+.closing-couple-unit:hover .couple-crest {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    inset 0 0 0 3px #faf4e8,
+    inset 0 0 0 4px rgba(173, 133, 81, 0.48),
+    inset 0 0 14px rgba(150, 102, 48, 0.16),
+    0 0 0 6px rgba(217, 180, 124, 0.14),
+    0 20px 44px rgba(0, 0, 0, 0.62);
+}
+
+.couple-crest--hero {
+  width: clamp(92px, 12vw, 124px);
+}
+
+.couple-crest--closing {
+  width: 58px;
+  border-radius: 16px;
+  padding: 4px;
+}
+
+.couple-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 18px;
+}
+
+.couple-crest--closing .couple-crest-img {
+  border-radius: 11px;
 }
 
 .couple-line {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: baseline;
   gap: 0.22em;
+  white-space: nowrap;
 }
 
 .ampersand {
-  font-size: 0.58em;
+  font-size: 0.64em;
   font-style: italic;
   color: var(--gold);
   line-height: 1;
@@ -833,23 +903,25 @@ html.curtain-opening .invitation {
 
 .couple-divider {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   color: var(--gold);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   opacity: 0.88;
+  flex-shrink: 0;
 }
 
 .couple-divider::before,
 .couple-divider::after {
   content: '';
-  width: 38px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(217, 180, 124, 0.72));
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, transparent, rgba(217, 180, 124, 0.72));
 }
 
 .couple-divider::after {
-  transform: scaleX(-1);
+  transform: scaleY(-1);
 }
 
 .hero-date {
@@ -1907,10 +1979,18 @@ html.curtain-opening .invitation {
 
 .closing-couples {
   display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(22px, 4vw, 52px);
+  margin: 0;
+}
+
+.closing-couple-unit {
+  display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  margin: 0;
+  gap: 12px;
 }
 
 .closing-names {
@@ -1918,9 +1998,9 @@ html.curtain-opening .invitation {
   justify-content: center;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--serif);
-  font-size: clamp(1.95rem, 5.2vw, 3.4rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
   margin: 0;
   color: var(--ivory);
   line-height: 1.1;
@@ -2203,18 +2283,65 @@ html.curtain-opening .invitation {
 
 @media (max-width: 768px) {
   .portal-crown {
-    height: 20%;
+    height: 18%;
     width: 108%;
   }
 
-  .curtain {
-    width: 52.5%;
+  .gate-door {
+    width: 51.5%;
   }
 
-  .curtain-rosette {
-    top: 15%;
-    right: 12%;
-    width: clamp(44px, 8.5vw, 68px);
+  .gate-medallion {
+    left: 14%;
+    top: 23%;
+    width: clamp(42px, 7.5vw, 62px);
+  }
+}
+
+@media (max-width: 680px) {
+  .names {
+    flex-direction: column;
+    gap: 14px;
+    font-size: clamp(1.95rem, 8.6vw, 2.8rem);
+  }
+
+  .hero-couple-unit {
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .couple-crest--hero {
+    width: 88px;
+    border-radius: 22px;
+    padding: 5px;
+  }
+
+  .couple-divider {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.8rem;
+  }
+
+  .couple-divider::before,
+  .couple-divider::after {
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(217, 180, 124, 0.72));
+  }
+
+  .couple-divider::after {
+    transform: scaleX(-1);
+  }
+
+  .closing-couples {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .couple-crest--closing {
+    width: 50px;
   }
 }
 
@@ -2225,25 +2352,27 @@ html.curtain-opening .invitation {
   }
 
   .portal-crown {
-    height: 18%;
+    height: 16%;
     width: 112%;
   }
 
-  .curtain {
-    width: 53%;
+  .gate-door {
+    width: 52%;
   }
 
-  .curtain-rosette {
-    top: 14%;
+  .gate-panel {
+    left: 10%;
     right: 10%;
-    width: 44px;
   }
 
-  .curtain-drop {
-    top: 50%;
-    right: 11%;
-    transform: scale(0.72);
-    transform-origin: top right;
+  .gate-panel-arch {
+    border-radius: 90px 90px 8px 8px;
+  }
+
+  .gate-medallion {
+    top: 20%;
+    left: 14%;
+    width: 42px;
   }
 
   .portal-beads {
@@ -2252,9 +2381,18 @@ html.curtain-opening .invitation {
     height: 50%;
   }
 
+  .cover-content {
+    padding: 28px 16px;
+  }
+
+  .cover-couples {
+    font-size: clamp(1.42rem, 6.4vw, 2.05rem);
+    gap: 6px;
+  }
+
   .cover-caption {
-    font-size: 1.04rem;
-    margin-bottom: 30px;
+    font-size: 1rem;
+    margin: 14px 0 26px;
   }
 
   .open-button {
@@ -2265,16 +2403,17 @@ html.curtain-opening .invitation {
   .hero {
     padding-top: max(76px, env(safe-area-inset-top));
     padding-bottom: 84px;
-  }
-
-  .cover-monogram {
-    font-size: clamp(2.35rem, 12vw, 3.4rem);
-    gap: 6px;
+    gap: 25px;
   }
 
   .names {
-    font-size: clamp(2.2rem, 10.5vw, 3.5rem);
-    gap: 10px;
+    font-size: clamp(1.85rem, 8.6vw, 2.55rem);
+    gap: 35px;
+  }
+
+  .couple-crest--hero {
+    width: 82px;
+    border-radius: 20px;
   }
 
   .hero-date {
@@ -2420,7 +2559,7 @@ html.curtain-opening .invitation {
     transition-duration: 0.01ms !important;
   }
 
-  .curtain,
+  .gate-door,
   .portal-crown,
   .portal-beads,
   .cover-backdrop,
@@ -2430,11 +2569,11 @@ html.curtain-opening .invitation {
     transition-duration: 0.01ms !important;
   }
 
-  .cover.is-open .curtain-left {
-    transform: translate3d(-165%, 0, 0) !important;
+  .cover.is-open .gate-left {
+    transform: translate3d(-115%, 0, 0) !important;
   }
 
-  .cover.is-open .curtain-right {
-    transform: translate3d(165%, 0, 0) scaleX(-1) !important;
+  .cover.is-open .gate-right {
+    transform: translate3d(115%, 0, 0) !important;
   }
 }

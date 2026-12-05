@@ -6,8 +6,18 @@
     eyebrowCover: 'A double celebration of love',
     coverCaption: 'Two love stories. One unforgettable celebration.',
     couples: [
-      { first: 'Ashish', second: 'Alka' },
-      { first: 'Rakesh', second: 'Manisha' }
+      {
+        first: 'Ashish',
+        second: 'Alka',
+        logo: 'assets/logo-ashish-alka.jpg',
+        logoAlt: 'Ashish and Alka wedding emblem'
+      },
+      {
+        first: 'Rakesh',
+        second: 'Manisha',
+        logo: 'assets/logo-rakesh-manisha.jpg',
+        logoAlt: 'Rakesh and Manisha wedding emblem'
+      }
     ],
     names: { first: 'Ashish', second: 'Alka' },
     date: '2027-01-20',
@@ -192,32 +202,47 @@
       letterSig.replaceChildren(...sigNodes);
     }
 
-    // Build cover monogram safely with textContent
-    const monogram = $('[data-monogram]');
-    if (monogram) {
+    // Build full couple names on palace gate cover safely with textContent
+    const coverCouples = $('[data-cover-couples]');
+    if (coverCouples) {
       const nodes = [];
       couples.forEach((c, idx) => {
         if (idx > 0) {
           const sep = document.createElement('span');
-          sep.className = 'mono-sep';
+          sep.className = 'cover-couple-sep';
+          sep.setAttribute('aria-hidden', 'true');
           sep.textContent = '✦';
           nodes.push(sep);
         }
-        const pair = document.createElement('span');
-        pair.className = 'mono-pair';
-        const amp = document.createElement('i');
-        amp.textContent = '&';
-        pair.append(
-          document.createTextNode(`${c.first.charAt(0).toUpperCase()} `),
-          amp,
-          document.createTextNode(` ${c.second.charAt(0).toUpperCase()}`)
-        );
-        nodes.push(pair);
+        const line = document.createElement('span');
+        line.className = 'cover-couple-line';
+        const firstEl = document.createElement('span');
+        firstEl.textContent = c.first;
+        const ampEl = document.createElement('span');
+        ampEl.className = 'cover-amp';
+        ampEl.textContent = '&';
+        const secondEl = document.createElement('span');
+        secondEl.textContent = c.second;
+        line.append(firstEl, ampEl, secondEl);
+        nodes.push(line);
       });
-      monogram.replaceChildren(...nodes);
+      coverCouples.replaceChildren(...nodes);
     }
 
-    // Build Hero couples lockup safely
+    function createCoupleLogo(c, variantClass) {
+      if (!c.logo) return null;
+      const frame = document.createElement('span');
+      frame.className = `couple-crest ${variantClass}`;
+      const img = document.createElement('img');
+      img.className = 'couple-crest-img';
+      img.src = c.logo;
+      img.alt = c.logoAlt || `${c.first} and ${c.second} wedding logo`;
+      img.decoding = 'async';
+      frame.append(img);
+      return frame;
+    }
+
+    // Build Hero couples lockup safely with logos
     const heroNames = $('[data-couples-hero]');
     if (heroNames) {
       const nodes = [];
@@ -229,6 +254,11 @@
           div.textContent = '✦';
           nodes.push(div);
         }
+        const unit = document.createElement('span');
+        unit.className = 'hero-couple-unit';
+        const crest = createCoupleLogo(c, 'couple-crest--hero');
+        if (crest) unit.append(crest);
+
         const line = document.createElement('span');
         line.className = 'couple-line';
         const firstEl = document.createElement('span');
@@ -239,12 +269,13 @@
         const secondEl = document.createElement('span');
         secondEl.textContent = c.second;
         line.append(firstEl, ampEl, secondEl);
-        nodes.push(line);
+        unit.append(line);
+        nodes.push(unit);
       });
       heroNames.replaceChildren(...nodes);
     }
 
-    // Build Closing couples lockup safely
+    // Build Closing couples lockup safely with logos
     const closingCouples = $('[data-couples-closing]');
     if (closingCouples) {
       const nodes = [];
@@ -256,6 +287,11 @@
           sep.textContent = '✦';
           nodes.push(sep);
         }
+        const unit = document.createElement('div');
+        unit.className = 'closing-couple-unit';
+        const crest = createCoupleLogo(c, 'couple-crest--closing');
+        if (crest) unit.append(crest);
+
         const p = document.createElement('p');
         p.className = 'closing-names';
         const firstEl = document.createElement('span');
@@ -266,7 +302,8 @@
         const secondEl = document.createElement('span');
         secondEl.textContent = c.second;
         p.append(firstEl, ampEl, secondEl);
-        nodes.push(p);
+        unit.append(p);
+        nodes.push(unit);
       });
       closingCouples.replaceChildren(...nodes);
     }
@@ -579,11 +616,11 @@
     }
   }
 
-  function initCurtain() {
+  function initPalaceGate() {
     const cover = $('#cover');
     const openButton = $('#openInvitation');
     const invitation = $('#invitation');
-    const leftCurtain = $('.curtain-left');
+    const leftGate = $('.gate-left');
     if (!cover || !openButton || !invitation) {
       document.documentElement.classList.remove('curtain-locked');
       return;
@@ -622,21 +659,21 @@
 
       let done = false;
       const onTransitionEnd = e => {
-        if (e.target === leftCurtain && e.propertyName === 'transform' && !done) {
+        if (e.target === leftGate && e.propertyName === 'transform' && !done) {
           done = true;
-          leftCurtain.removeEventListener('transitionend', onTransitionEnd);
+          leftGate.removeEventListener('transitionend', onTransitionEnd);
           finishOpening();
         }
       };
 
-      if (leftCurtain) {
-        leftCurtain.addEventListener('transitionend', onTransitionEnd);
+      if (leftGate) {
+        leftGate.addEventListener('transitionend', onTransitionEnd);
       }
-      // Safety timeout slightly after the 3.8s curtain transition
+      // Safety timeout slightly after the 3.8s palace gate swing transition
       window.setTimeout(() => {
         if (!done) {
           done = true;
-          if (leftCurtain) leftCurtain.removeEventListener('transitionend', onTransitionEnd);
+          if (leftGate) leftGate.removeEventListener('transitionend', onTransitionEnd);
           finishOpening();
         }
       }, 4100);
@@ -992,7 +1029,7 @@
   window.setInterval(updateCountdown, 1000);
   setupVenue();
   createParticles();
-  initCurtain();
+  initPalaceGate();
   initScratchCard();
   initScrollReveals();
   initResponsiveSync();

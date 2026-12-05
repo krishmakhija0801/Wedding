@@ -9,8 +9,18 @@ window.INVITATION_CONFIG = {
   eyebrowCover: 'A double celebration of love',
   coverCaption: 'Two love stories. One unforgettable celebration.',
   couples: [
-    { first: 'Ashish', second: 'Alka' },
-    { first: 'Rakesh', second: 'Manisha' }
+    {
+      first: 'Ashish',
+      second: 'Alka',
+      logo: 'assets/logo-ashish-alka.png',
+      logoAlt: 'Ashish and Alka wedding emblem'
+    },
+    {
+      first: 'Rakesh',
+      second: 'Manisha',
+      logo: 'assets/logo-rakesh-manisha.png',
+      logoAlt: 'Rakesh and Manisha wedding emblem'
+    }
   ],
   // Primary couple fallback for single-name helpers
   names: { first: 'Ashish', second: 'Alka' },
